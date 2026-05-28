@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pepe's Party Rental → Hybrid B2C + B2B Empire — Growth Roadmap</title>
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css2?family=bricolage-grotesque:wght@400;600;700;800&family=archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --font-heading: 'Bricolage Grotesque', sans-serif;
+  --font-body: 'Archivo', sans-serif;
+  --bg: #0a0b0f;
+  --s1: #12131a;
+  --s2: #1a1b24;
+  --s3: #22232e;
+  --bdr: rgba(255,255,255,0.07);
+  --text: #e8e9ed;
+  --muted: #7a7d8a;
+  --gold: #f0b429;
+  --gold-d: rgba(240,180,41,0.12);
+  --blue: #4a9eff;
+  --blue-d: rgba(74,158,255,0.12);
+  --green: #34d399;
+  --green-d: rgba(52,211,153,0.12);
+  --red: #f87171;
+  --red-d: rgba(248,113,113,0.12);
+  --purple: #a78bfa;
+  --purple-d: rgba(167,139,250,0.12);
+  --r: 16px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  font-family:var(--font-body);background:var(--bg);color:var(--text);
+  font-size:15px;line-height:1.7;overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 50% 30% at 20% 0%,rgba(240,180,41,0.04) 0%,transparent 60%),
+             radial-gradient(ellipse 40% 30% at 80% 100%,rgba(74,158,255,0.03) 0%,transparent 50%);
+}
+.wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:40px 24px 100px}
+
+/* Header */
+.hero{text-align:center;margin-bottom:60px;padding:60px 0 40px}
+.hero-badge{display:inline-block;padding:6px 18px;border-radius:50px;background:var(--gold-d);color:var(--gold);font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:20px}
+.hero h1{font-family:var(--font-heading);font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;line-height:1.1;margin-bottom:16px}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:1.05rem;color:var(--muted);max-width:600px;margin:0 auto}
+
+/* Section */
+.section{margin-bottom:50px}
+.section-label{font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.section h2{font-family:var(--font-heading);font-size:1.5rem;font-weight:700;margin-bottom:6px}
+.section .subtitle{color:var(--muted);font-size:.88rem;margin-bottom:20px}
+
+/* Target Card */
+.target-card{
+  background:var(--s1);border:1px solid var(--bdr);border-radius:var(--r);
+  padding:28px;margin-bottom:24px;
+}
+.target-card h3{font-family:var(--font-heading);font-size:1.1rem;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.target-card .num{
+  width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;font-weight:800;flex-shrink:0;
+}
+
+/* Comparison Table */
+.compare-table{width:100%;border-collapse:collapse;margin-bottom:24px;font-size:.82rem}
+.compare-table th{
+  text-align:left;padding:10px 14px;background:var(--s2);color:var(--muted);
+  font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  border-bottom:1px solid var(--bdr);
+}
+.compare-table td{padding:10px 14px;border-bottom:1px solid var(--bdr);vertical-align:top}
+.compare-table tr:hover td{background:var(--s1)}
+.compare-table .col-label{color:var(--muted);font-weight:600;min-width:140px}
+
+/* Phase Cards */
+.phase{
+  background:var(--s1);border:1px solid var(--bdr);border-radius:var(--r);
+  overflow:hidden;margin-bottom:18px;
+}
+.phase-head{
+  padding:20px 24px;display:flex;align-items:center;gap:14px;
+  border-bottom:1px solid var(--bdr);cursor:pointer;
+}
+.phase-head:hover{background:var(--s2)}
+.phase-num{
+  width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-heading);font-size:1rem;font-weight:800;flex-shrink:0;
+}
+.phase-title{flex:1}
+.phase-title h3{font-family:var(--font-heading);font-size:1.05rem;font-weight:700;line-height:1.2}
+.phase-title p{font-size:.75rem;color:var(--muted);margin-top:2px}
+.phase-timeline{
+  font-size:.65rem;font-weight:700;padding:4px 12px;border-radius:50px;
+  letter-spacing:.04em;text-transform:uppercase;flex-shrink:0;
+}
+
+.phase-body{padding:20px 24px;display:none}
+.phase.open .phase-body{display:block}
+.phase.open .phase-head{border-bottom:1px solid var(--bdr)}
+
+.step{margin-bottom:16px;padding-left:20px;border-left:2px solid var(--s3)}
+.step-title{font-weight:700;font-size:.88rem;margin-bottom:4px}
+.step p{font-size:.82rem;color:var(--muted);line-height:1.6}
+.step ul{font-size:.82rem;color:var(--muted);padding-left:18px;margin-top:4px}
+.step li{margin-bottom:4px}
+
+/* Cost Card */
+.cost-card{
+  background:var(--s2);border-radius:12px;padding:16px 20px;margin-top:14px;
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+}
+.cost-item{font-size:.78rem}
+.cost-item .label{color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.cost-item .value{font-weight:700;font-size:1rem;margin-top:2px}
+
+/* Revenue Model */
+.revenue-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:24px}
+.rev-card{
+  background:var(--s1);border:1px solid var(--bdr);border-radius:var(--r);
+  padding:20px;text-align:center;
+}
+.rev-card .num{font-family:var(--font-heading);font-size:1.8rem;font-weight:800;line-height:1}
+.rev-card .label{font-size:.72rem;color:var(--muted);margin-top:6px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.rev-card .detail{font-size:.75rem;color:var(--text);margin-top:8px;line-height:1.5}
+
+/* Tags */
+.tag{display:inline-block;padding:3px 10px;border-radius:50px;font-size:.65rem;font-weight:700;letter-spacing:.03em}
+.tag-gold{background:var(--gold-d);color:var(--gold)}
+.tag-blue{background:var(--blue-d);color:var(--blue)}
+.tag-green{background:var(--green-d);color:var(--green)}
+.tag-red{background:var(--red-d);color:var(--red)}
+.tag-purple{background:var(--purple-d);color:var(--purple)}
+
+/* Checklist */
+.checklist{list-style:none;padding:0}
+.checklist li{
+  padding:8px 0 8px 28px;position:relative;font-size:.84rem;
+  border-bottom:1px solid var(--bdr);
+}
+.checklist li::before{
+  content:'';position:absolute;left:0;top:12px;
+  width:16px;height:16px;border-radius:4px;border:2px solid var(--s3);
+}
+
+/* Warning */
+.warning{
+  background:var(--red-d);border:1px solid rgba(248,113,113,0.2);
+  border-radius:12px;padding:16px 20px;margin:20px 0;
+  font-size:.84rem;color:var(--red);
+}
+
+/* Footer */
+.footer{text-align:center;padding:40px 0;color:var(--muted);font-size:.75rem}
+
+@media(max-width:600px){
+  .cost-card{grid-template-columns:1fr}
+  .revenue-grid{grid-template-columns:1fr}
+  .compare-table{font-size:.72rem}
+  .compare-table td,.compare-table th{padding:8px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">Confidential Growth Plan</div>
+    <h1>From Local Rentals to<br><span>B2C + B2B Hybrid Empire</span></h1>
+    <p>The step-by-step roadmap for Pepe's Party Rental to keep providing event services (B2C) while building a wholesale equipment sales division (B2B) — two revenue engines feeding each other.</p>
+  </div>
+
+  <!-- THE TARGET: TENT AND TABLE -->
+  <div class="section">
+    <div class="section-label">The Target</div>
+    <h2>What Tent and Table Actually Is</h2>
+    <p class="subtitle">Understanding exactly what we're building toward</p>
+
+    <table class="compare-table">
+      <thead>
+        <tr><th></th><th>Pepe's (Today)</th><th>Tent & Table (Target)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label">Business Model</td><td>Local B2C rental — rents equipment for events</td><td><strong>Hybrid B2C + B2B</strong> — rents locally AND sells equipment nationally to rental companies, schools, churches</td></tr>
+        <tr><td class="col-label">Revenue</td><td>Local event fees only</td><td><strong>B2C rentals + B2B wholesale sales</strong> — two revenue engines ($4-11M+ combined)</td></tr>
+        <tr><td class="col-label">Employees</td><td>Small crew</td><td>25–50 employees</td></tr>
+        <tr><td class="col-label">Customers</td><td>Families, event hosts</td><td>Rental companies, schools, churches, municipalities, event operators</td></tr>
+        <tr><td class="col-label">Products</td><td>Rents bounce houses & party supplies</td><td>Sells 500+ SKUs: tents, inflatables, tables, chairs, accessories, tarps</td></tr>
+        <tr><td class="col-label">Margins</td><td>45–70% per rental</td><td>30–50% wholesale markup on manufactured goods</td></tr>
+        <tr><td class="col-label">Location</td><td>Local service area</td><td>Buffalo NY warehouse — ships nationwide</td></tr>
+        <tr><td class="col-label">Brand</td><td>Local reputation</td><td>Private-label "Tent and Table" branded equipment</td></tr>
+        <tr><td class="col-label">Founded</td><td>Recent</td><td>1984 (40+ years ago)</td></tr>
+        <tr><td class="col-label">Website</td><td>Demo site by KalnyesGrowth</td><td>Full ecommerce store with 500+ products, financing, B2B portal, loyalty program</td></tr>
+      </tbody>
+    </table>
+
+    <div class="warning" style="background:var(--gold-d);border-color:rgba(240,180,41,0.2);color:var(--gold)">
+      <strong>The hybrid advantage:</strong> Tent and Table ONLY sells — they don't rent. Pepe's does BOTH. Keep the B2C rental side running (it's profitable + proves your products work) while adding B2B wholesale sales on top. Your rental operation becomes your R&amp;D lab, your proof of concept, AND your marketing content. Every rental weekend generates data, photos, and testimonials that sell equipment to other companies. Two revenue streams, one inventory.
+    </div>
+  </div>
+
+  <!-- INDUSTRY INTEL -->
+  <div class="section">
+    <div class="section-label">Industry Intel</div>
+    <h2>The $8.5 Billion Opportunity</h2>
+    <p class="subtitle">Party supply rental market — US 2026</p>
+
+    <div class="revenue-grid">
+      <div class="rev-card">
+        <div class="num" style="color:var(--gold)">$8.5B</div>
+        <div class="label">US Market Size 2026</div>
+        <div class="detail">Party supply rental industry</div>
+      </div>
+      <div class="rev-card">
+        <div class="num" style="color:var(--green)">$37.5B</div>
+        <div class="label">Projected by 2030</div>
+        <div class="detail">3x growth in 4 years</div>
+      </div>
+      <div class="rev-card">
+        <div class="num" style="color:var(--blue)">9,849</div>
+        <div class="label">Rental Businesses</div>
+        <div class="detail">All need equipment suppliers</div>
+      </div>
+      <div class="rev-card">
+        <div class="num" style="color:var(--purple)">45-70%</div>
+        <div class="label">Rental Margins</div>
+        <div class="detail">Why rental companies keep buying</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THE 5-PHASE ROADMAP -->
+  <div class="section">
+    <div class="section-label">The Roadmap</div>
+    <h2>5 Phases: Local Rentals → National Distributor</h2>
+    <p class="subtitle">Each phase builds on the last. Don't skip phases.</p>
+
+    <!-- PHASE 1 -->
+    <div class="phase open">
+      <div class="phase-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="phase-num" style="background:var(--gold-d);color:var(--gold)">1</div>
+        <div class="phase-title">
+          <h3>Dominate Local B2C & Build Capital</h3>
+          <p>Max out rental revenue (this side NEVER stops), document everything, build war chest for B2B launch</p>
+        </div>
+        <span class="phase-timeline tag-gold tag">Months 1-6</span>
+      </div>
+      <div class="phase-body">
+        <div class="step">
+          <div class="step-title">A. Max out local rental revenue</div>
+          <p>Before you can become a distributor, you need capital and credibility. Every dollar earned renting now funds the wholesale transition later.</p>
+          <ul>
+            <li><strong>Raise prices 15-20%</strong> — you're undercharging if you're always booked</li>
+            <li><strong>Add upsells</strong> — generators, concession machines (popcorn/cotton candy/snow cone), lighting packages, balloon arches, photo booths</li>
+            <li><strong>Package deals</strong> — "Ultimate Party Package" = bounce house + tables + chairs + concession for $X</li>
+            <li><strong>Weekend premium pricing</strong> — Friday-Sunday bookings get 20-30% markup</li>
+            <li><strong>Corporate/school contracts</strong> — recurring monthly events = predictable revenue</li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <div class="step-title">B. Get the business infrastructure right</div>
+          <ul>
+            <li><strong>LLC or S-Corp</strong> — if not already done, form proper entity</li>
+            <li><strong>Resale certificate / seller's permit</strong> — this unlocks wholesale buying prices (no sales tax on inventory purchases)</li>
+            <li><strong>General liability insurance</strong> — $1M minimum, $2M preferred</li>
+            <li><strong>EIN + business bank account</strong> — separate personal from business</li>
+            <li><strong>Bookkeeping system</strong> — QuickBooks or Wave. Track EVERYTHING</li>
+            <li><strong>Business credit</strong> — apply for business credit cards, build a D&B number. You'll need credit for bulk inventory later</li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <div class="step-title">C. Document your expertise</div>
+          <p>This becomes your marketing engine later when you sell to other rental companies.</p>
+          <ul>
+            <li>Film setup/teardown of every event (time-lapses, process videos)</li>
+            <li>Document maintenance routines (cleaning, patching, storage)</li>
+            <li>Track which items rent most, best ROI per item, seasonal demand</li>
+            <li>Build a spreadsheet: item cost → rental price → # of rentals → total revenue → ROI %</li>
+            <li>This data becomes <strong>gold</strong> when you market to other rental businesses: "This bounce house pays for itself in 4 weekends"</li>
+          </ul>
+        </div>
+
+        <div class="cost-card">
+          <div class="cost-item"><div class="label">Investment</div><div class="value">$2K–$5K</div></div>
+          <div class="cost-item"><div class="label">Focus</div><div class="value">Legal + systems</div></div>
+          <div class="cost-item"><div class="label">Revenue Target</div><div class="value">$8K–$15K/mo</div></div>
+          <div class="cost-item"><div class="label">Save Target</div><div class="value">$20K–$30K cash</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 2 -->
+    <div class="phase">
+      <div class="phase-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="phase-num" style="background:var(--blue-d);color:var(--blue)">2</div>
+        <div class="phase-title">
+          <h3>Launch B2B Sales While Running B2C Rentals</h3>
+          <p>Keep renting locally + start selling equipment to other companies, schools, churches</p>
+        </div>
+        <span class="phase-timeline tag-blue tag">Months 6-12</span>
+      </div>
+      <div class="phase-body">
+        <div class="step">
+          <div class="step-title">A. Source from China manufacturers (Alibaba)</div>
+          <p>This is how Tent and Table started — they don't manufacture, they <strong>import and distribute</strong>. The same model is available to anyone.</p>
+          <ul>
+            <li><strong>Alibaba Gold Suppliers</strong> — search "commercial bounce house manufacturer", "inflatable obstacle course factory", "PVC party tent manufacturer"</li>
+            <li><strong>Top factories:</strong> Sino Inflatables (Guangzhou), KUOYE Inflatables, Channal Inflatables — all do OEM/private label</li>
+            <li><strong>MOQ:</strong> As low as 1 unit for samples, 5-10 for bulk custom orders</li>
+            <li><strong>Pricing:</strong> $25-35/m² for inflatables = a bounce house that retails for $2,000 costs $400-800 from factory</li>
+            <li><strong>Lead time:</strong> 15-25 days production + 25-35 days sea freight to US</li>
+            <li><strong>Payment:</strong> 30-50% deposit, balance before shipping. Use Alibaba Trade Assurance for protection</li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <div class="step-title">B. Start with 5-10 bestselling SKUs</div>
+          <p>Don't try to stock 500 products. Start with what you KNOW sells from your rental experience:</p>
+          <ul>
+            <li>2-3 bounce house sizes (13x13, 15x15, commercial combo)</li>
+            <li>1-2 water slides (biggest summer sellers)</li>
+            <li>1 obstacle course (schools + corporate events love these)</li>
+            <li>Folding tables (6ft and 8ft)</li>
+            <li>Folding chairs (white resin — the #1 rental chair)</li>
+            <li>Blowers/accessories (high margin, repeat purchases)</li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <div class="step-title">C. Build the ecommerce store</div>
+          <ul>
+            <li><strong>Shopify</strong> ($39/mo) or <strong>BigCommerce</strong> — both support B2B wholesale pricing</li>
+            <li>Professional product photography (shoot your own inventory)</li>
+            <li>Detailed product pages: specs, weight, dimensions, material, certifications, setup videos</li>
+            <li><strong>Financing option</strong> — integrate Affirm, Klarna, or PayPal Pay Later (this is KEY — Tent and Table offers financing and it drives sales)</li>
+            <li>Shipping calculator (UPS/FedEx freight for large items)</li>
+            <li>Live chat for B2B inquiries</li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <div class="step-title">D. Price for the market</div>
+          <ul>
+            <li><strong>Your cost:</strong> $400-800 from China</li>
+            <li><strong>Your sell price:</strong> $1,200-2,500 (matches Tent and Table pricing)</li>
+            <li><strong>Margin:</strong> 50-70% gross on each unit</li>
+            <li><strong>Shipping:</strong> charge actual freight or offer free shipping on orders over $X (absorb into margin)</li>
+            <li>Offer <strong>bulk pricing tiers</strong>: 1-4 units = retail, 5-9 = 10% off, 10+ = 20% off</li>
+          </ul>
+        </div>
+
+        <div class="cost-card">
+          <div class="cost-item"><div class="label">First Inventory</div><div class="value">$15K–$30K</div></div>
+          <div class="cost-item"><div class="label">Ecommerce Setup</div><div class="value">$1K–$3K</div></div>
+          <div class="cost-item"><div class="label">Warehouse/Storage</div><div class="value">$1K–$2K/mo</div></div>
+          <div class="cost-item"><div class="label">Revenue Target</div><div class="value">$10K–$25K/mo</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 3 -->
+    <div class="phase">
+      <div class="phase-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="phase-num" style="background:var(--green-d);color:var(--green)">3</div>
+        <div class="phase-title">
+          <h3>Private Label & Brand Building</h3>
+          <p>Put your name on the products — become THE brand rental companies trust</p>
+        </div>
+        <span class="phase-timeline tag-green tag">Months 12-24</span>
+      </div>
+      <div class="phase-body">
+        <div class="step">
+          <div class="step-title">A. Private label your products</div>
+          <p>Chinese manufacturers do full OEM — your logo, your colors, your brand name printed on every unit. This is exactly what Tent and Table does.</p>
+          <ul>
+            <li>Design a clean brand identity: logo, color scheme, product naming system</li>
+            <li>Get custom logos printed on inflatables, tents, carrying bags</li>
+            <li>Create branded product tags, instruction manuals, warranty cards</li>
+            <li>Minimum 5-10 unit MOQ for custom branding (varies by factory)</li>
+            <li>Cost: $50-200 extra per unit for custom printing — worth every penny</li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <div class="step-title">B. Content marketing machine</div>
+          <p>Tent and Table has a full blog teaching people how to start rental businesses. This is their #1 customer acquisition tool — they create their own customers.</p>
+          <ul>
+            <li><strong>Blog:</strong> "How to Start a Bounce House Business", "Best ROI Party Rental Equipment 2026", "How Much Can You Make Renting Inflatables?"</li>
+            <li><strong>YouTube:</strong> Setup tutorials, product reviews, maintenance guides, "Day in the Life" of a rental company</li>
+            <li><strong>SEO:</strong> Target "commercial bounce house for sale", "wholesale party tent", "inflatable obstacle course for sale" — these have massive search volume</li>
+            <li><strong>Email list:</strong> Capture leads with a free "Party Rental Business Startup Guide" PDF</li>
+            <li>Use YOUR rental data from Phase 1: "This $1,800 bounce house made us $14,000 in one season — here's the math"</li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <div class="step-title">C. Expand the product catalog to 50-100 SKUs</div>
+          <ul>
+            <li>Add party tents (pole tents, frame tents, pop-up — $200-1,500 cost, sell for $600-4,000)</li>
+            <li>Add accessories: tent sidewalls, anchoring kits, lighting, repair kits (HIGH margin, repeat purchases)</li>
+            <li>Add tarps and covers (cheap to import, 200-400% markup)</li>
+            <li>Add concession equipment: popcorn machines, cotton candy, snow cone (huge demand)</li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <div class="step-title">D. Build a dealer/loyalty program</div>
+          <p>Tent and Table has "Dynamite Rewards" — copy this model:</p>
+          <ul>
+            <li>Points per dollar spent → redeemable for discounts</li>
+            <li>Tiered pricing for repeat buyers (Bronze/Silver/Gold)</li>
+            <li>Early access to new products and sales</li>
+            <li>This creates recurring B2B customers who keep coming back</li>
+          </ul>
+        </div>
+
+        <div class="cost-card">
+          <div class="cost-item"><div class="label">Inventory Expansion</div><div class="value">$30K–$60K</div></div>
+          <div class="cost-item"><div class="label">Branding/Private Label</div><div class="value">$3K–$8K</div></div>
+          <div class="cost-item"><div class="label">Marketing/SEO</div><div class="value">$1K–$2K/mo</div></div>
+          <div class="cost-item"><div class="label">Revenue Target</div><div class="value">$40K–$80K/mo</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 4 -->
+    <div class="phase">
+      <div class="phase-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="phase-num" style="background:var(--purple-d);color:var(--purple)">4</div>
+        <div class="phase-title">
+          <h3>Scale to Warehouse & National Distribution</h3>
+          <p>Dedicated warehouse, fulfillment team, Google Ads, trade shows</p>
+        </div>
+        <span class="phase-timeline tag-purple tag">Year 2-3</span>
+      </div>
+      <div class="phase-body">
+        <div class="step">
+          <div class="step-title">A. Warehouse upgrade</div>
+          <ul>
+            <li>Lease a 3,000-5,000 sq ft warehouse (industrial area = cheap rent)</li>
+            <li>Install racking systems for organized inventory</li>
+            <li>Receiving dock for freight containers (you'll be importing full containers from China)</li>
+            <li>Shipping station with scale, label printer, packing supplies</li>
+            <li>Full container imports = dramatically lower per-unit cost (40ft container fits 80-120 inflatables)</li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <div class="step-title">B. Hire your team</div>
+          <ul>
+            <li><strong>Warehouse manager</strong> — inventory, receiving, shipping</li>
+            <li><strong>Customer service rep</strong> — phone, email, live chat (bilingual EN/ES is a MASSIVE advantage)</li>
+            <li><strong>Part-time pickers/packers</strong> — fulfill orders</li>
+            <li><strong>B2C rental team</strong> — dedicated crew keeps the rental side running full-time. This is NOT a side project — it's revenue engine #1 and your product testing lab</li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <div class="step-title">C. Paid advertising</div>
+          <ul>
+            <li><strong>Google Shopping Ads</strong> — show up when people search "bounce house for sale" (Tent and Table spends heavily here — the URL you sent had Google Ads tracking params)</li>
+            <li><strong>Google Search Ads</strong> — target "commercial inflatable for sale", "wholesale party tent", "buy bounce house"</li>
+            <li><strong>Facebook Ads</strong> — target people interested in "event planning business", "party rental business", "bounce house rental"</li>
+            <li><strong>Start budget:</strong> $2K-5K/month → scale with ROAS</li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <div class="step-title">D. Trade shows</div>
+          <p>This is where B2B wholesale deals happen. The rental industry meets in person.</p>
+          <ul>
+            <li><strong>ARA Show</strong> (American Rental Association) — THE industry event</li>
+            <li><strong>The Special Event</strong> — event professionals</li>
+            <li><strong>Regional wedding/event expos</strong></li>
+            <li>Bring samples, pricing sheets, business cards, branded swag</li>
+            <li>One trade show can net 20-50 wholesale accounts</li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <div class="step-title">E. Compliance & certifications</div>
+          <ul>
+            <li>ASTM compliance documentation for all inflatables</li>
+            <li>NJ and PA state certifications (if selling to those markets — they require it)</li>
+            <li>CE, RoHS certificates from manufacturers (request with every order)</li>
+            <li>Product liability insurance ($1M+) as a distributor</li>
+          </ul>
+        </div>
+
+        <div class="cost-card">
+          <div class="cost-item"><div class="label">Warehouse</div><div class="value">$2K–$4K/mo</div></div>
+          <div class="cost-item"><div class="label">Staff (3-5 people)</div><div class="value">$12K–$20K/mo</div></div>
+          <div class="cost-item"><div class="label">Advertising</div><div class="value">$3K–$5K/mo</div></div>
+          <div class="cost-item"><div class="label">Revenue Target</div><div class="value">$100K–$250K/mo</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 5 -->
+    <div class="phase">
+      <div class="phase-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="phase-num" style="background:var(--red-d);color:var(--red)">5</div>
+        <div class="phase-title">
+          <h3>Full Hybrid Empire — B2C + B2B National Brand</h3>
+          <p>500+ SKUs, 10,000+ sq ft warehouse, local rental fleet + national wholesale + multiple revenue streams</p>
+        </div>
+        <span class="phase-timeline tag-red tag">Year 3-5</span>
+      </div>
+      <div class="phase-body">
+        <div class="step">
+          <div class="step-title">A. Product empire (500+ SKUs)</div>
+          <ul>
+            <li>Full inflatable line: bounce houses, water slides, obstacle courses, interactive games, combos</li>
+            <li>Full tent line: pole tents, frame tents, pop-ups, high peaks, sidewalls, flooring</li>
+            <li>Full furniture line: folding tables, folding chairs, cocktail tables, risers, staging</li>
+            <li>Full accessories: repair kits, cleaning supplies, anchoring, lighting, blowers</li>
+            <li>Tarps and covers (11+ types like Tent and Table)</li>
+            <li>Concession equipment</li>
+            <li>Dance floors, heating, carnival games</li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <div class="step-title">B. Multiple revenue streams</div>
+          <ul>
+            <li><strong>B2C Local Rentals (Engine #1)</strong> — the original business, now with premium pricing, corporate contracts, and a dedicated team running it. Never stops. Generates cash, content, and credibility</li>
+            <li><strong>B2B Direct ecommerce sales (Engine #2)</strong> — your Shopify/BigCommerce store selling to other rental companies, schools, churches, municipalities</li>
+            <li><strong>B2B Amazon/eBay storefronts</strong> — additional marketplace channels for equipment sales</li>
+            <li><strong>B2B Wholesale dealer program</strong> — other distributors buy from you at deeper discount, high volume</li>
+            <li><strong>Financing revenue</strong> — partner with Affirm/Klarna, earn referral fees on B2B purchases</li>
+            <li><strong>Consulting/education</strong> — "Start Your Rental Business" course ($297-997) — you have the credibility because YOU still run one</li>
+            <li><strong>Replacement parts & accessories</strong> — recurring revenue from existing B2B customers (blowers, repair kits, anchoring)</li>
+            <li><strong>Event consulting & setup services</strong> — B2C premium tier: full event design, delivery, setup for high-end clients</li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <div class="step-title">C. The Spanish-language advantage</div>
+          <p>This is Pepe's UNFAIR advantage that Tent and Table can't easily replicate:</p>
+          <ul>
+            <li>Tent and Table has a Spanish phone line (716-200-1920) — they KNOW the market exists</li>
+            <li><strong>Build a fully bilingual website</strong> — EN/ES toggle</li>
+            <li><strong>Spanish content marketing</strong> — YouTube, blog, social media in Spanish</li>
+            <li><strong>Target the Latino entrepreneur market</strong> — massive underserved segment of rental business owners</li>
+            <li><strong>Latin America distribution</strong> — eventually ship to Mexico, Central America, Caribbean</li>
+            <li>This one advantage alone could capture 20-30% of the market that Tent and Table struggles to serve</li>
+          </ul>
+        </div>
+
+        <div class="cost-card">
+          <div class="cost-item"><div class="label">Inventory Value</div><div class="value">$200K–$500K</div></div>
+          <div class="cost-item"><div class="label">Warehouse</div><div class="value">10,000+ sq ft</div></div>
+          <div class="cost-item"><div class="label">Team</div><div class="value">15–30 people</div></div>
+          <div class="cost-item"><div class="label">Revenue Target</div><div class="value">$300K–$900K/mo</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVENUE PROJECTIONS -->
+  <div class="section">
+    <div class="section-label">Revenue Projection</div>
+    <h2>Conservative Growth Path</h2>
+    <p class="subtitle">Based on Tent and Table's known revenue ($4-11M) and industry averages</p>
+
+    <div class="revenue-grid">
+      <div class="rev-card">
+        <div class="num" style="color:var(--gold)">$120K</div>
+        <div class="label">Year 1</div>
+        <div class="detail">B2C rentals maxed ($8-12K/mo) + first B2B equipment sales online ($2-3K/mo)</div>
+      </div>
+      <div class="rev-card">
+        <div class="num" style="color:var(--blue)">$500K</div>
+        <div class="label">Year 2</div>
+        <div class="detail">B2C: $15K/mo (premium pricing) + B2B: $25K/mo (50-100 SKU store, private label)</div>
+      </div>
+      <div class="rev-card">
+        <div class="num" style="color:var(--green)">$1.8M</div>
+        <div class="label">Year 3</div>
+        <div class="detail">B2C: $20K/mo + B2B: $130K/mo (warehouse, Google Ads, trade shows)</div>
+      </div>
+      <div class="rev-card">
+        <div class="num" style="color:var(--purple)">$5M+</div>
+        <div class="label">Year 5</div>
+        <div class="detail">B2C: $30K/mo (premium events) + B2B: $400K+/mo (national brand, 500+ SKUs)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT PROFITABILITY MATRIX -->
+  <div class="section">
+    <div class="section-label">Product Intelligence</div>
+    <h2>Dual-Revenue Product Matrix</h2>
+    <p class="subtitle">What each product makes you in B2C rentals AND B2B wholesale — real industry numbers</p>
+
+    <table class="compare-table" style="margin-bottom:32px">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Factory Cost<br>(Alibaba)</th>
+          <th>B2B Sell Price<br>(Wholesale)</th>
+          <th>B2B Margin</th>
+          <th>B2C Rental Rate<br>(Per Event)</th>
+          <th>B2C ROI<br>(Pays Itself)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Bounce House (13x13)</strong></td>
+          <td>$400–$700</td>
+          <td>$1,700–$2,200</td>
+          <td style="color:var(--green)">68–75%</td>
+          <td>$200–$325</td>
+          <td>4–6 weekends</td>
+        </tr>
+        <tr>
+          <td><strong>Combo (Bounce + Slide)</strong></td>
+          <td>$600–$1,200</td>
+          <td>$2,400–$3,400</td>
+          <td style="color:var(--green)">65–75%</td>
+          <td>$300–$600</td>
+          <td>4–6 weekends</td>
+        </tr>
+        <tr>
+          <td><strong>Water Slide (24ft)</strong></td>
+          <td>$800–$1,500</td>
+          <td>$3,000–$4,500</td>
+          <td style="color:var(--green)">67–73%</td>
+          <td>$400–$600+</td>
+          <td>3–5 weekends</td>
+        </tr>
+        <tr>
+          <td><strong>Obstacle Course</strong></td>
+          <td>$1,200–$3,000</td>
+          <td>$3,000–$11,000</td>
+          <td style="color:var(--green)">60–73%</td>
+          <td>$500–$1,500</td>
+          <td>4–8 events</td>
+        </tr>
+        <tr>
+          <td><strong>Pole Tent 20x30</strong></td>
+          <td>$300–$600</td>
+          <td>$1,300–$1,900</td>
+          <td style="color:var(--green)">68–77%</td>
+          <td>$400–$750/day</td>
+          <td>3–6 events</td>
+        </tr>
+        <tr>
+          <td><strong>Frame Tent 20x30</strong></td>
+          <td>$500–$900</td>
+          <td>$2,000–$3,500</td>
+          <td style="color:var(--green)">71–75%</td>
+          <td>$500–$900/day</td>
+          <td>4–8 events</td>
+        </tr>
+        <tr>
+          <td><strong>Folding Chairs (lot of 100)</strong></td>
+          <td>$250–$500</td>
+          <td>$1,400–$1,800</td>
+          <td style="color:var(--green)">72–82%</td>
+          <td>$2–$4 each/day</td>
+          <td>2–4 events</td>
+        </tr>
+        <tr>
+          <td><strong>Folding Tables 6ft (lot of 10)</strong></td>
+          <td>$200–$400</td>
+          <td>$900–$1,200</td>
+          <td style="color:var(--green)">67–78%</td>
+          <td>$10–$16 each/day</td>
+          <td>3–5 events</td>
+        </tr>
+        <tr>
+          <td><strong>Chiavari Chairs (lot of 50)</strong></td>
+          <td>$1,000–$2,000</td>
+          <td>$3,750–$6,000</td>
+          <td style="color:var(--green)">67–75%</td>
+          <td>$7.50–$12 each/day</td>
+          <td>3–5 events</td>
+        </tr>
+        <tr>
+          <td><strong>Blowers (per unit)</strong></td>
+          <td>$30–$60</td>
+          <td>$120–$200</td>
+          <td style="color:var(--green)">70–75%</td>
+          <td>Included w/ rental</td>
+          <td>N/A — B2B repeat buy</td>
+        </tr>
+        <tr>
+          <td><strong>Repair Kits / Accessories</strong></td>
+          <td>$5–$20</td>
+          <td>$25–$80</td>
+          <td style="color:var(--gold)">75–85%</td>
+          <td>N/A</td>
+          <td>N/A — B2B repeat buy</td>
+        </tr>
+        <tr>
+          <td><strong>Concession Machine (Popcorn/Cotton Candy)</strong></td>
+          <td>$80–$200</td>
+          <td>$400–$800</td>
+          <td style="color:var(--green)">75–80%</td>
+          <td>$75–$150 + supplies</td>
+          <td>2–4 events</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="target-card" style="border-left:3px solid var(--gold)">
+      <h3 style="color:var(--gold);font-size:.95rem">The Dual-Revenue Math</h3>
+      <p style="font-size:.85rem;color:var(--muted);margin-top:10px;line-height:1.7">
+        <strong>Example — 1 Combo Bounce House:</strong><br>
+        Factory cost: <strong>$800</strong><br><br>
+        <strong>Path A (B2C Rent):</strong> Rent at $400/weekend × 30 weekends/year = <strong>$12,000/year revenue</strong> from one $800 unit. That's 15x ROI.<br><br>
+        <strong>Path B (B2B Sell):</strong> Sell at $2,800 = <strong>$2,000 profit</strong> instantly. No storage, no maintenance, no labor.<br><br>
+        <strong>Path C (Hybrid — Pepe's model):</strong> Buy 5 units ($4,000). Keep 2 for rental fleet ($24,000/year revenue). Sell 3 wholesale ($6,000 instant profit). <strong>Total Year 1: $30,000 from a $4,000 investment.</strong>
+      </p>
+    </div>
+  </div>
+
+  <!-- B2C PRICING STRATEGY -->
+  <div class="section">
+    <div class="section-label">B2C Rental Strategy</div>
+    <h2>Premium Pricing Tiers for Rental Side</h2>
+    <p class="subtitle">Real operator data — standard vs premium pricing and what it means for profit</p>
+
+    <div class="revenue-grid" style="grid-template-columns:1fr 1fr">
+      <div class="rev-card" style="border:1px solid rgba(255,255,255,.06);text-align:left">
+        <div style="font-size:.68rem;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px">Standard Pricing (Most Rentals)</div>
+        <div class="num" style="color:var(--text);font-size:1.3rem">$325/event</div>
+        <div style="font-size:.78rem;color:var(--muted);margin-top:8px;line-height:1.6">
+          $250 base + $75 delivery<br>
+          Costs: $140/event (labor, fuel, cleaning)<br>
+          <strong>Net profit: $185 (57% margin)</strong><br>
+          420 bookings/year = $77,700 net
+        </div>
+      </div>
+      <div class="rev-card" style="border:1px solid var(--gold);text-align:left">
+        <div style="font-size:.68rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px">Premium Pricing (Target)</div>
+        <div class="num" style="color:var(--gold);font-size:1.3rem">$950/event</div>
+        <div style="font-size:.78rem;color:var(--muted);margin-top:8px;line-height:1.6">
+          $800 base + $100 delivery + $50 setup<br>
+          Costs: $218/event (labor, fuel, cleaning)<br>
+          <strong>Net profit: $732 (77% margin)</strong><br>
+          420 bookings/year = $307,440 net
+        </div>
+      </div>
+    </div>
+
+    <div class="target-card" style="border-left:3px solid var(--green)">
+      <h3 style="color:var(--green);font-size:.95rem">How to Justify Premium Pricing</h3>
+      <p style="font-size:.82rem;color:var(--muted);margin-top:8px;line-height:1.7">
+        Premium units (combos, water slides, themed inflatables) command 3-4x higher rates. The path to premium:<br><br>
+        1. <strong>Combos over basic bounce houses</strong> — a slide + bounce combo rents for $400-600 vs $200 for basic<br>
+        2. <strong>Water slides in summer</strong> — 65% of peak demand, $600+ per booking<br>
+        3. <strong>Corporate/school events</strong> — $800-$2,500 per event, they don't price-shop like families<br>
+        4. <strong>Full-service packages</strong> — bounce house + tent + tables + chairs + concessions = $1,500-3,000 package<br>
+        5. <strong>Delivery + setup included</strong> — charge $100-200 for this, it's pure profit<br>
+        6. <strong>Themed add-ons</strong> — custom panels ($25-50 each), balloon arches, photo backdrops
+      </p>
+    </div>
+  </div>
+
+  <!-- SEASONAL STRATEGY -->
+  <div class="section">
+    <div class="section-label">Seasonal Playbook</div>
+    <h2>Year-Round Revenue Calendar</h2>
+    <p class="subtitle">B2C rental demand is seasonal — B2B sales fill the gaps</p>
+
+    <table class="compare-table">
+      <thead>
+        <tr><th>Quarter</th><th>B2C Rental Focus</th><th>B2B Wholesale Focus</th><th>Revenue Mix</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-label" style="color:var(--blue)">Q1 (Jan-Mar)</td>
+          <td>Slow season — indoor events, Valentine's, school events</td>
+          <td><strong>PEAK B2B</strong> — rental companies buy equipment before their busy season. Heavy marketing, trade shows (ARA Show), bulk orders</td>
+          <td>20% B2C / 80% B2B</td>
+        </tr>
+        <tr>
+          <td class="col-label" style="color:var(--green)">Q2 (Apr-Jun)</td>
+          <td>Ramp up — graduations, proms, Memorial Day, school carnivals, early weddings</td>
+          <td>Still strong B2B — last-minute buyers before summer. Water slide inventory sells fast</td>
+          <td>50% B2C / 50% B2B</td>
+        </tr>
+        <tr>
+          <td class="col-label" style="color:var(--gold)">Q3 (Jul-Sep)</td>
+          <td><strong>PEAK B2C</strong> — 60% of annual rental revenue. 3-4 events per unit per weekend. Water slides dominate</td>
+          <td>Slower B2B — rental companies are busy using equipment, not buying. Push accessories + replacement parts</td>
+          <td>80% B2C / 20% B2B</td>
+        </tr>
+        <tr>
+          <td class="col-label" style="color:var(--purple)">Q4 (Oct-Dec)</td>
+          <td>Halloween events, fall festivals, holiday parties, church events. Wind down</td>
+          <td><strong>B2B ramp up</strong> — holiday sales, Black Friday equipment deals, "New Year New Business" marketing to aspiring rental entrepreneurs</td>
+          <td>30% B2C / 70% B2B</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="target-card" style="border-left:3px solid var(--purple)">
+      <h3 style="color:var(--purple);font-size:.95rem">Why Hybrid Beats Pure B2B</h3>
+      <p style="font-size:.82rem;color:var(--muted);margin-top:8px;line-height:1.7">
+        Tent and Table (pure B2B) has <strong>dead months</strong> in summer when rental companies are busy using equipment, not buying it. Pepe's hybrid model fills every gap: when B2C is hot (summer), B2B slows. When B2C is slow (winter), B2B peaks. <strong>12 months of revenue, zero dead seasons.</strong>
+      </p>
+    </div>
+  </div>
+
+  <!-- IMMEDIATE NEXT STEPS -->
+  <div class="section">
+    <div class="section-label">Action Items</div>
+    <h2>What to Do This Week</h2>
+    <p class="subtitle">The first 7 things — in order</p>
+
+    <ul class="checklist">
+      <li><strong>Get a resale certificate / seller's permit</strong> — Virginia Department of Taxation. This lets you buy inventory without paying sales tax. Cost: free.</li>
+      <li><strong>Set up QuickBooks</strong> — track every dollar in and out. You need clean books for wholesale purchasing and future loans.</li>
+      <li><strong>Create an Alibaba account</strong> — search "commercial bounce house manufacturer" and "PVC party tent factory". Message 5-10 Gold Suppliers, request catalogs and pricing.</li>
+      <li><strong>Order 1 sample unit</strong> — buy a single commercial bounce house from a Chinese factory ($400-800). Test quality, measure shipping time, document everything. This is your proof of concept.</li>
+      <li><strong>List it for sale</strong> — put it on Facebook Marketplace, Craigslist, and a basic Shopify store. Price it at $1,800-2,200. See if it sells.</li>
+      <li><strong>Start filming content</strong> — every rental setup, every maintenance routine, every happy customer. This content feeds the blog and YouTube later.</li>
+      <li><strong>Track your rental ROI data</strong> — for every item you own: cost, rental price, total rentals, total revenue. This becomes your #1 sales tool when marketing to other rental companies.</li>
+    </ul>
+  </div>
+
+  <!-- PEPE'S UNFAIR ADVANTAGES -->
+  <div class="section">
+    <div class="section-label">Competitive Edge</div>
+    <h2>Pepe's Unfair Advantages</h2>
+    <p class="subtitle">What makes this transition uniquely possible for this business</p>
+
+    <div class="target-card">
+      <h3><div class="num" style="background:var(--gold-d);color:var(--gold)">1</div> Operator Knowledge</h3>
+      <p style="font-size:.85rem;color:var(--muted);margin-top:8px">Pepe's USES the equipment. Most distributors have never set up a bounce house in their life. You know which brands tear, which materials last, what customers actually need. This knowledge is your marketing superpower — "built by a rental company, for rental companies."</p>
+    </div>
+    <div class="target-card">
+      <h3><div class="num" style="background:var(--blue-d);color:var(--blue)">2</div> Bilingual Market Access</h3>
+      <p style="font-size:.85rem;color:var(--muted);margin-top:8px">Tent and Table has ONE Spanish phone number. You can build an entire bilingual brand — website, content, support, marketing. The Latino party rental market is massive and underserved. This alone could be a $1M/year niche.</p>
+    </div>
+    <div class="target-card">
+      <h3><div class="num" style="background:var(--green-d);color:var(--green)">3</div> Real ROI Data</h3>
+      <p style="font-size:.85rem;color:var(--muted);margin-top:8px">Every weekend you rent, you collect data. "This $1,800 bounce house made us $14,000 in one season." No distributor who just resells can make that claim. Your rental business IS your marketing department.</p>
+    </div>
+    <div class="target-card">
+      <h3><div class="num" style="background:var(--purple-d);color:var(--purple)">4</div> Low Entry Barriers</h3>
+      <p style="font-size:.85rem;color:var(--muted);margin-top:8px">Chinese factories have MOQs as low as 1 unit. Shopify costs $39/month. You don't need $500K to start — you can test with $5K-10K and scale from revenue. Tent and Table started in 1984 when this was much harder. The internet made this achievable for anyone willing to work.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    Prepared by KalnyesGrowth · May 2026<br>
+    Sources: IBISWorld, Tent and Table (tentandtable.net), Kona Equity, Alibaba, Shopify, ARA
+  </div>
+
+</div>
+
+<script>
+document.querySelectorAll('.phase-head').forEach(h => {
+  h.addEventListener('click', () => h.parentElement.classList.toggle('open'));
+});
+</script>
+</body>
+</html>
