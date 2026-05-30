@@ -157,15 +157,37 @@ body::before{
 /* Footer */
 .footer{text-align:center;padding:40px 0;color:var(--muted);font-size:.75rem}
 
+/* ── LANG TOGGLE ── */
+.lang-toggle{
+  position:fixed;top:20px;right:20px;z-index:999;
+  display:flex;border-radius:50px;overflow:hidden;
+  border:1px solid var(--bdr);background:var(--s1);
+  box-shadow:0 4px 24px rgba(0,0,0,.4);
+}
+.lang-btn{
+  padding:10px 18px;font-size:.78rem;font-weight:700;
+  letter-spacing:.06em;cursor:pointer;border:none;
+  background:transparent;color:var(--muted);
+  font-family:var(--font-body);transition:.2s;
+}
+.lang-btn.active{background:var(--gold);color:#0a0b0f}
+.lang-btn:hover:not(.active){color:var(--text)}
+
 @media(max-width:600px){
   .cost-card{grid-template-columns:1fr}
   .revenue-grid{grid-template-columns:1fr}
   .compare-table{font-size:.72rem}
   .compare-table td,.compare-table th{padding:8px 10px}
+  .lang-toggle{top:12px;right:12px}
+  .lang-btn{padding:8px 14px;font-size:.72rem}
 }
 </style>
 </head>
 <body>
+<div class="lang-toggle">
+  <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+  <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+</div>
 <div class="wrap">
 
   <!-- HERO -->
@@ -861,9 +883,475 @@ body::before{
 </div>
 
 <script>
-document.querySelectorAll('.phase-head').forEach(h => {
-  h.addEventListener('click', () => h.parentElement.classList.toggle('open'));
-});
+document.querySelectorAll('.phase-head').forEach(h=>{h.addEventListener('click',()=>h.parentElement.classList.toggle('open'))});
+
+// ── COMPLETE TRANSLATION ENGINE (full-page swap) ──
+const T={
+'Confidential Growth Plan':'Plan de Crecimiento Confidencial',
+'From Local Rentals to':'De Rentas Locales a',
+'B2C + B2B Hybrid Empire':'Imperio Híbrido B2C + B2B',
+'The Target':'El Objetivo',
+'Industry Intel':'Inteligencia de la Industria',
+'The Roadmap':'La Hoja de Ruta',
+'Revenue Projection':'Proyección de Ingresos',
+'Product Intelligence':'Inteligencia de Productos',
+'B2C Rental Strategy':'Estrategia de Renta B2C',
+'Seasonal Playbook':'Calendario Estacional',
+'Action Items':'Acciones Inmediatas',
+'Competitive Edge':'Ventaja Competitiva',
+'What Tent and Table Actually Is':'Qué es Realmente Tent and Table',
+'Understanding exactly what we\'re building toward':'Entendiendo exactamente lo que estamos construyendo',
+'The $8.5 Billion Opportunity':'La Oportunidad de $8.5 Mil Millones',
+'Party supply rental market — US 2026':'Mercado de renta de suministros para fiestas — EE.UU. 2026',
+'5 Phases: Local Rentals → National Distributor':'5 Fases: Rentas Locales → Distribuidor Nacional',
+'Each phase builds on the last. Don\'t skip phases.':'Cada fase se construye sobre la anterior. No te saltes fases.',
+'Conservative Growth Path':'Proyección de Crecimiento Conservadora',
+'Based on Tent and Table\'s known revenue ($4-11M) and industry averages':'Basado en los ingresos conocidos de Tent and Table ($4-11M) y promedios de la industria',
+'Dual-Revenue Product Matrix':'Matriz de Productos de Doble Ingreso',
+'What each product makes you in B2C rentals AND B2B wholesale — real industry numbers':'Lo que cada producto te genera en rentas B2C Y venta mayorista B2B — números reales de la industria',
+'Premium Pricing Tiers for Rental Side':'Niveles de Precios Premium para el Lado de Rentas',
+'Real operator data — standard vs premium pricing and what it means for profit':'Datos reales de operadores — precios estándar vs premium y lo que significan para las ganancias',
+'Year-Round Revenue Calendar':'Calendario de Ingresos Todo el Año',
+'B2C rental demand is seasonal — B2B sales fill the gaps':'La demanda de rentas B2C es estacional — las ventas B2B llenan los vacíos',
+'What to Do This Week':'Qué Hacer Esta Semana',
+'The first 7 things — in order':'Las primeras 7 cosas — en orden',
+'Pepe\'s Unfair Advantages':'Las Ventajas Injustas de Pepe\'s',
+'What makes this transition uniquely possible for this business':'Lo que hace esta transición únicamente posible para este negocio',
+'Pepe\'s (Today)':'Pepe\'s (Hoy)',
+'Tent &amp; Table (Target)':'Tent &amp; Table (Objetivo)',
+'Business Model':'Modelo de Negocio',
+'Local B2C rental — rents equipment for events':'Renta local B2C — renta equipos para eventos',
+'Revenue':'Ingresos',
+'Local event fees only':'Solo tarifas de eventos locales',
+'Employees':'Empleados',
+'Small crew':'Equipo pequeño',
+'25–50 employees':'25–50 empleados',
+'Customers':'Clientes',
+'Families, event hosts':'Familias, organizadores de eventos',
+'Rental companies, schools, churches, municipalities, event operators':'Empresas de renta, escuelas, iglesias, municipios, operadores de eventos',
+'Products':'Productos',
+'Rents bounce houses &amp; party supplies':'Renta brincolines y suministros para fiestas',
+'Margins':'Márgenes',
+'45–70% per rental':'45–70% por renta',
+'30–50% wholesale markup on manufactured goods':'30–50% margen mayorista sobre bienes manufacturados',
+'Location':'Ubicación',
+'Local service area':'Área de servicio local',
+'Buffalo NY warehouse — ships nationwide':'Almacén en Buffalo NY — envíos a todo el país',
+'Brand':'Marca',
+'Local reputation':'Reputación local',
+'Private-label "Tent and Table" branded equipment':'Equipos con marca propia "Tent and Table"',
+'Founded':'Fundada',
+'Recent':'Reciente',
+'1984 (40+ years ago)':'1984 (hace más de 40 años)',
+'Website':'Sitio Web',
+'Demo site by KalnyesGrowth':'Sitio demo por KalnyesGrowth',
+'Full ecommerce store with 500+ products, financing, B2B portal, loyalty program':'Tienda ecommerce completa con 500+ productos, financiamiento, portal B2B, programa de lealtad',
+'US Market Size 2026':'Tamaño del Mercado EE.UU. 2026',
+'Party supply rental industry':'Industria de renta de suministros para fiestas',
+'Projected by 2030':'Proyectado para 2030',
+'3x growth in 4 years':'Crecimiento 3x en 4 años',
+'Rental Businesses':'Negocios de Renta',
+'All need equipment suppliers':'Todos necesitan proveedores de equipos',
+'Rental Margins':'Márgenes de Renta',
+'Why rental companies keep buying':'Por qué las empresas de renta siguen comprando',
+'Year 1':'Año 1',
+'Year 2':'Año 2',
+'Year 3':'Año 3',
+'Year 5':'Año 5',
+'Months 1-6':'Meses 1-6',
+'Months 6-12':'Meses 6-12',
+'Months 12-24':'Meses 12-24',
+'Year 2-3':'Año 2-3',
+'Year 3-5':'Año 3-5',
+'Dominate Local B2C &amp; Build Capital':'Dominar B2C Local y Construir Capital',
+'Launch B2B Sales While Running B2C Rentals':'Lanzar Ventas B2B Mientras Siguen las Rentas B2C',
+'Private Label &amp; Brand Building':'Marca Propia y Construcción de Marca',
+'Scale to Warehouse &amp; National Distribution':'Escalar a Almacén y Distribución Nacional',
+'Full Hybrid Empire — B2C + B2B National Brand':'Imperio Híbrido Completo — Marca Nacional B2C + B2B',
+'Max out rental revenue (this side NEVER stops), document everything, build war chest for B2B launch':'Maximizar ingresos de renta (este lado NUNCA para), documentar todo, construir reserva de capital para lanzar B2B',
+'Keep renting locally + start selling equipment to other companies, schools, churches':'Seguir rentando localmente + empezar a vender equipos a otras empresas, escuelas, iglesias',
+'Put your name on the products — become THE brand rental companies trust':'Pon tu nombre en los productos — conviértete en LA marca en la que confían las empresas de renta',
+'Dedicated warehouse, fulfillment team, Google Ads, trade shows':'Almacén dedicado, equipo de logística, Google Ads, ferias comerciales',
+'500+ SKUs, 10,000+ sq ft warehouse, local rental fleet + national wholesale + multiple revenue streams':'500+ SKUs, almacén de 10,000+ pies², flota de renta local + mayorista nacional + múltiples fuentes de ingresos',
+'A. Max out local rental revenue':'A. Maximizar ingresos de renta local',
+'B. Get the business infrastructure right':'B. Establecer la infraestructura del negocio',
+'C. Document your expertise':'C. Documentar tu experiencia',
+'A. Source from China manufacturers (Alibaba)':'A. Proveedores de fábricas en China (Alibaba)',
+'B. Start with 5-10 bestselling SKUs':'B. Empezar con 5-10 SKUs más vendidos',
+'C. Build the ecommerce store':'C. Construir la tienda ecommerce',
+'D. Price for the market':'D. Precios para el mercado',
+'A. Private label your products':'A. Marca propia en tus productos',
+'B. Content marketing machine':'B. Máquina de marketing de contenido',
+'C. Expand the product catalog to 50-100 SKUs':'C. Expandir el catálogo a 50-100 SKUs',
+'D. Build a dealer/loyalty program':'D. Construir un programa de distribuidores/lealtad',
+'A. Warehouse upgrade':'A. Mejora de almacén',
+'B. Hire your team':'B. Contratar tu equipo',
+'C. Paid advertising':'C. Publicidad pagada',
+'D. Trade shows':'D. Ferias comerciales',
+'E. Compliance &amp; certifications':'E. Cumplimiento y certificaciones',
+'A. Product empire (500+ SKUs)':'A. Imperio de productos (500+ SKUs)',
+'B. Multiple revenue streams':'B. Múltiples fuentes de ingresos',
+'C. The Spanish-language advantage':'C. La ventaja del idioma español',
+'Investment':'Inversión',
+'Focus':'Enfoque',
+'Legal + systems':'Legal + sistemas',
+'Revenue Target':'Meta de Ingresos',
+'Save Target':'Meta de Ahorro',
+'$20K–$30K cash':'$20K–$30K en efectivo',
+'First Inventory':'Primer Inventario',
+'Ecommerce Setup':'Configuración Ecommerce',
+'Warehouse/Storage':'Almacén/Bodega',
+'Inventory Expansion':'Expansión de Inventario',
+'Branding/Private Label':'Marca/Etiqueta Propia',
+'Marketing/SEO':'Marketing/SEO',
+'Staff (3-5 people)':'Personal (3-5 personas)',
+'Advertising':'Publicidad',
+'Inventory Value':'Valor del Inventario',
+'Team':'Equipo',
+'Product':'Producto',
+'Factory Cost':'Costo de Fábrica',
+'B2B Sell Price':'Precio Venta B2B',
+'B2B Margin':'Margen B2B',
+'B2C Rental Rate':'Tarifa Renta B2C',
+'B2C ROI':'ROI B2C',
+'(Alibaba)':'(Alibaba)',
+'(Wholesale)':'(Mayorista)',
+'(Per Event)':'(Por Evento)',
+'(Pays Itself)':'(Se Paga Solo)',
+'Bounce House (13x13)':'Brincolín (13x13)',
+'Combo (Bounce + Slide)':'Combo (Brincolín + Tobogán)',
+'Water Slide (24ft)':'Tobogán de Agua (24ft)',
+'Obstacle Course':'Curso de Obstáculos',
+'Pole Tent 20x30':'Carpa de Poste 20x30',
+'Frame Tent 20x30':'Carpa de Marco 20x30',
+'Folding Chairs (lot of 100)':'Sillas Plegables (lote de 100)',
+'Folding Tables 6ft (lot of 10)':'Mesas Plegables 6ft (lote de 10)',
+'Chiavari Chairs (lot of 50)':'Sillas Chiavari (lote de 50)',
+'Blowers (per unit)':'Sopladores (por unidad)',
+'Repair Kits / Accessories':'Kits de Reparación / Accesorios',
+'Concession Machine (Popcorn/Cotton Candy)':'Máquina de Concesión (Palomitas/Algodón)',
+'Included w/ rental':'Incluido con renta',
+'N/A — B2B repeat buy':'N/A — compra recurrente B2B',
+'The Dual-Revenue Math':'La Matemática de Doble Ingreso',
+'How to Justify Premium Pricing':'Cómo Justificar Precios Premium',
+'Why Hybrid Beats Pure B2B':'Por Qué el Modelo Híbrido Supera al B2B Puro',
+'Standard Pricing (Most Rentals)':'Precio Estándar (Mayoría de Rentas)',
+'Premium Pricing (Target)':'Precio Premium (Objetivo)',
+'Quarter':'Trimestre',
+'B2C Rental Focus':'Enfoque Rentas B2C',
+'B2B Wholesale Focus':'Enfoque Mayorista B2B',
+'Revenue Mix':'Mezcla de Ingresos',
+'Operator Knowledge':'Conocimiento de Operador',
+'Bilingual Market Access':'Acceso al Mercado Bilingüe',
+'Real ROI Data':'Datos Reales de ROI',
+'Low Entry Barriers':'Bajas Barreras de Entrada',
+'Prepared by KalnyesGrowth · May 2026':'Preparado por KalnyesGrowth · Mayo 2026',
+'Sources: IBISWorld, Tent and Table (tentandtable.net), Kona Equity, Alibaba, Shopify, ARA':'Fuentes: IBISWorld, Tent and Table (tentandtable.net), Kona Equity, Alibaba, Shopify, ARA',
+
+'B2C rentals maxed ($8-12K/mo) + first B2B equipment sales online ($2-3K/mo)':'Rentas B2C al máximo ($8-12K/mes) + primeras ventas B2B de equipos en línea ($2-3K/mes)',
+'B2C: $15K/mo (premium pricing) + B2B: $25K/mo (50-100 SKU store, private label)':'B2C: $15K/mes (precios premium) + B2B: $25K/mes (tienda 50-100 SKUs, marca propia)',
+'B2C: $20K/mo + B2B: $130K/mo (warehouse, Google Ads, trade shows)':'B2C: $20K/mes + B2B: $130K/mes (almacén, Google Ads, ferias comerciales)',
+'B2C: $30K/mo (premium events) + B2B: $400K+/mo (national brand, 500+ SKUs)':'B2C: $30K/mes (eventos premium) + B2B: $400K+/mes (marca nacional, 500+ SKUs)',
+
+'Slow season — indoor events, Valentine\'s, school events':'Temporada baja — eventos interiores, San Valentín, eventos escolares',
+'Ramp up — graduations, proms, Memorial Day, school carnivals, early weddings':'Aumento — graduaciones, bailes, Memorial Day, ferias escolares, bodas tempranas',
+'Still strong B2B — last-minute buyers before summer. Water slide inventory sells fast':'B2B aún fuerte — compradores de último minuto antes del verano. Inventario de toboganes se vende rápido',
+'Slower B2B — rental companies are busy using equipment, not buying. Push accessories + replacement parts':'B2B más lento — empresas de renta están ocupadas usando equipos, no comprando. Impulsar accesorios + repuestos',
+'Halloween events, fall festivals, holiday parties, church events. Wind down':'Eventos de Halloween, festivales de otoño, fiestas navideñas, eventos de iglesia. Desaceleración',
+
+'Before you can become a distributor, you need capital and credibility. Every dollar earned renting now funds the wholesale transition later.':'Antes de convertirte en distribuidor, necesitas capital y credibilidad. Cada dólar ganado rentando ahora financia la transición mayorista después.',
+'Raise prices 15-20%':'Aumentar precios 15-20%',
+'you\'re undercharging if you\'re always booked':'estás cobrando de menos si siempre estás reservado',
+'Add upsells':'Agregar ventas adicionales',
+'generators, concession machines (popcorn/cotton candy/snow cone), lighting packages, balloon arches, photo booths':'generadores, máquinas de concesión (palomitas/algodón de azúcar/raspados), paquetes de iluminación, arcos de globos, cabinas de fotos',
+'Package deals':'Paquetes de ofertas',
+'"Ultimate Party Package" = bounce house + tables + chairs + concession for $X':'"Paquete Fiesta Completo" = brincolín + mesas + sillas + concesión por $X',
+'Weekend premium pricing':'Precios premium de fin de semana',
+'Friday-Sunday bookings get 20-30% markup':'reservaciones de viernes a domingo tienen 20-30% de incremento',
+'Corporate/school contracts':'Contratos corporativos/escolares',
+'recurring monthly events = predictable revenue':'eventos mensuales recurrentes = ingresos predecibles',
+
+'LLC or S-Corp':'LLC o S-Corp',
+'if not already done, form proper entity':'si no está hecho, formar entidad legal apropiada',
+'Resale certificate / seller\'s permit':'Certificado de reventa / permiso de vendedor',
+'this unlocks wholesale buying prices (no sales tax on inventory purchases)':'esto desbloquea precios de compra mayorista (sin impuesto sobre compras de inventario)',
+'General liability insurance':'Seguro de responsabilidad general',
+'$1M minimum, $2M preferred':'$1M mínimo, $2M preferido',
+'EIN + business bank account':'EIN + cuenta bancaria empresarial',
+'separate personal from business':'separar lo personal del negocio',
+'Bookkeeping system':'Sistema de contabilidad',
+'QuickBooks or Wave. Track EVERYTHING':'QuickBooks o Wave. Rastrea TODO',
+'Business credit':'Crédito empresarial',
+'apply for business credit cards, build a D&amp;B number. You\'ll need credit for bulk inventory later':'solicitar tarjetas de crédito empresariales, construir un número D&amp;B. Necesitarás crédito para inventario en volumen después',
+
+'This becomes your marketing engine later when you sell to other rental companies.':'Esto se convierte en tu motor de marketing cuando vendas a otras empresas de renta.',
+'Film setup/teardown of every event (time-lapses, process videos)':'Filmar montaje/desmontaje de cada evento (time-lapses, videos de proceso)',
+'Document maintenance routines (cleaning, patching, storage)':'Documentar rutinas de mantenimiento (limpieza, parches, almacenamiento)',
+'Track which items rent most, best ROI per item, seasonal demand':'Rastrear qué artículos se rentan más, mejor ROI por artículo, demanda estacional',
+'Build a spreadsheet: item cost → rental price → # of rentals → total revenue → ROI %':'Crear una hoja de cálculo: costo del artículo → precio de renta → # de rentas → ingreso total → ROI %',
+'This data becomes':'Estos datos se convierten en',
+'when you market to other rental businesses: "This bounce house pays for itself in 4 weekends"':'cuando vendes a otras empresas de renta: "Este brincolín se paga solo en 4 fines de semana"',
+'gold':'oro',
+
+'This is how Tent and Table started — they don\'t manufacture, they':'Así empezó Tent and Table — no fabrican,',
+'import and distribute':'importan y distribuyen',
+'The same model is available to anyone.':'El mismo modelo está disponible para cualquiera.',
+'Alibaba Gold Suppliers':'Proveedores Gold de Alibaba',
+'search "commercial bounce house manufacturer", "inflatable obstacle course factory", "PVC party tent manufacturer"':'buscar "fabricante de brincolines comerciales", "fábrica de cursos de obstáculos inflables", "fabricante de carpas PVC para fiestas"',
+'Top factories:':'Principales fábricas:',
+'Sino Inflatables (Guangzhou), KUOYE Inflatables, Channal Inflatables — all do OEM/private label':'Sino Inflatables (Guangzhou), KUOYE Inflatables, Channal Inflatables — todos hacen OEM/marca propia',
+'MOQ:':'MOQ:',
+'As low as 1 unit for samples, 5-10 for bulk custom orders':'Tan bajo como 1 unidad para muestras, 5-10 para pedidos personalizados en volumen',
+'Pricing:':'Precios:',
+'$25-35/m² for inflatables = a bounce house that retails for $2,000 costs $400-800 from factory':'$25-35/m² para inflables = un brincolín que se vende por $2,000 cuesta $400-800 de fábrica',
+'Lead time:':'Tiempo de entrega:',
+'15-25 days production + 25-35 days sea freight to US':'15-25 días producción + 25-35 días flete marítimo a EE.UU.',
+'Payment:':'Pago:',
+'30-50% deposit, balance before shipping. Use Alibaba Trade Assurance for protection':'30-50% depósito, saldo antes del envío. Usar Alibaba Trade Assurance para protección',
+
+'Don\'t try to stock 500 products. Start with what you KNOW sells from your rental experience:':'No intentes tener 500 productos. Empieza con lo que SABES que se vende por tu experiencia de renta:',
+'2-3 bounce house sizes (13x13, 15x15, commercial combo)':'2-3 tamaños de brincolín (13x13, 15x15, combo comercial)',
+'1-2 water slides (biggest summer sellers)':'1-2 toboganes de agua (los más vendidos en verano)',
+'1 obstacle course (schools + corporate events love these)':'1 curso de obstáculos (escuelas + eventos corporativos los aman)',
+'Folding tables (6ft and 8ft)':'Mesas plegables (6ft y 8ft)',
+'Folding chairs (white resin — the #1 rental chair)':'Sillas plegables (resina blanca — la silla #1 de renta)',
+'Blowers/accessories (high margin, repeat purchases)':'Sopladores/accesorios (alto margen, compras recurrentes)',
+
+'Shopify':'Shopify',
+'($39/mo) or':'($39/mes) o',
+'BigCommerce':'BigCommerce',
+'both support B2B wholesale pricing':'ambos soportan precios mayoristas B2B',
+'Professional product photography (shoot your own inventory)':'Fotografía profesional de productos (fotografía tu propio inventario)',
+'Detailed product pages: specs, weight, dimensions, material, certifications, setup videos':'Páginas de producto detalladas: especificaciones, peso, dimensiones, material, certificaciones, videos de instalación',
+'Financing option':'Opción de financiamiento',
+'integrate Affirm, Klarna, or PayPal Pay Later (this is KEY — Tent and Table offers financing and it drives sales)':'integrar Affirm, Klarna, o PayPal Pay Later (esto es CLAVE — Tent and Table ofrece financiamiento y impulsa las ventas)',
+'Shipping calculator (UPS/FedEx freight for large items)':'Calculadora de envío (carga UPS/FedEx para artículos grandes)',
+'Live chat for B2B inquiries':'Chat en vivo para consultas B2B',
+
+'Your cost:':'Tu costo:',
+'$400-800 from China':'$400-800 de China',
+'Your sell price:':'Tu precio de venta:',
+'$1,200-2,500 (matches Tent and Table pricing)':'$1,200-2,500 (iguala los precios de Tent and Table)',
+'Margin:':'Margen:',
+'50-70% gross on each unit':'50-70% bruto en cada unidad',
+'Shipping:':'Envío:',
+'charge actual freight or offer free shipping on orders over $X (absorb into margin)':'cobrar flete real u ofrecer envío gratis en pedidos de más de $X (absorber en el margen)',
+'Offer':'Ofrecer',
+'bulk pricing tiers':'niveles de precios por volumen',
+': 1-4 units = retail, 5-9 = 10% off, 10+ = 20% off':': 1-4 unidades = precio normal, 5-9 = 10% descuento, 10+ = 20% descuento',
+
+'Chinese manufacturers do full OEM — your logo, your colors, your brand name printed on every unit. This is exactly what Tent and Table does.':'Los fabricantes chinos hacen OEM completo — tu logo, tus colores, tu marca impresa en cada unidad. Esto es exactamente lo que hace Tent and Table.',
+'Design a clean brand identity: logo, color scheme, product naming system':'Diseñar una identidad de marca limpia: logo, esquema de colores, sistema de nombres de productos',
+'Get custom logos printed on inflatables, tents, carrying bags':'Imprimir logos personalizados en inflables, carpas, bolsas de transporte',
+'Create branded product tags, instruction manuals, warranty cards':'Crear etiquetas de producto, manuales de instrucciones, tarjetas de garantía con tu marca',
+'Minimum 5-10 unit MOQ for custom branding (varies by factory)':'MOQ mínimo de 5-10 unidades para marca personalizada (varía por fábrica)',
+'Cost: $50-200 extra per unit for custom printing — worth every penny':'Costo: $50-200 extra por unidad para impresión personalizada — vale cada centavo',
+
+'Tent and Table has a full blog teaching people how to start rental businesses. This is their #1 customer acquisition tool — they create their own customers.':'Tent and Table tiene un blog completo enseñando a la gente cómo iniciar negocios de renta. Es su herramienta #1 de adquisición de clientes — crean sus propios clientes.',
+'Blog:':'Blog:',
+'"How to Start a Bounce House Business", "Best ROI Party Rental Equipment 2026", "How Much Can You Make Renting Inflatables?"':'"Cómo Iniciar un Negocio de Brincolines", "Mejor Equipo de Renta de Fiestas por ROI 2026", "¿Cuánto Puedes Ganar Rentando Inflables?"',
+'YouTube:':'YouTube:',
+'Setup tutorials, product reviews, maintenance guides, "Day in the Life" of a rental company':'Tutoriales de instalación, reseñas de productos, guías de mantenimiento, "Un Día en la Vida" de una empresa de renta',
+'SEO:':'SEO:',
+'Target "commercial bounce house for sale", "wholesale party tent", "inflatable obstacle course for sale" — these have massive search volume':'Apuntar a "brincolín comercial en venta", "carpa de fiesta mayorista", "curso de obstáculos inflable en venta" — tienen volumen de búsqueda masivo',
+'Email list:':'Lista de email:',
+'Capture leads with a free "Party Rental Business Startup Guide" PDF':'Capturar leads con un PDF gratuito "Guía para Iniciar un Negocio de Renta de Fiestas"',
+'Use YOUR rental data from Phase 1: "This $1,800 bounce house made us $14,000 in one season — here\'s the math"':'Usa TUS datos de renta de la Fase 1: "Este brincolín de $1,800 nos generó $14,000 en una temporada — aquí están los números"',
+
+'Add party tents (pole tents, frame tents, pop-up — $200-1,500 cost, sell for $600-4,000)':'Agregar carpas para fiestas (carpas de poste, de marco, pop-up — costo $200-1,500, vender por $600-4,000)',
+'Add accessories: tent sidewalls, anchoring kits, lighting, repair kits (HIGH margin, repeat purchases)':'Agregar accesorios: paredes laterales de carpa, kits de anclaje, iluminación, kits de reparación (ALTO margen, compras recurrentes)',
+'Add tarps and covers (cheap to import, 200-400% markup)':'Agregar lonas y cubiertas (baratas de importar, 200-400% de margen)',
+'Add concession equipment: popcorn machines, cotton candy, snow cone (huge demand)':'Agregar equipo de concesión: máquinas de palomitas, algodón de azúcar, raspados (demanda enorme)',
+
+'Tent and Table has "Dynamite Rewards" — copy this model:':'Tent and Table tiene "Dynamite Rewards" — copia este modelo:',
+'Points per dollar spent → redeemable for discounts':'Puntos por dólar gastado → canjeables por descuentos',
+'Tiered pricing for repeat buyers (Bronze/Silver/Gold)':'Precios escalonados para compradores recurrentes (Bronce/Plata/Oro)',
+'Early access to new products and sales':'Acceso anticipado a nuevos productos y ventas',
+'This creates recurring B2B customers who keep coming back':'Esto crea clientes B2B recurrentes que siguen regresando',
+
+'Lease a 3,000-5,000 sq ft warehouse (industrial area = cheap rent)':'Rentar un almacén de 3,000-5,000 pies² (zona industrial = renta barata)',
+'Install racking systems for organized inventory':'Instalar sistemas de estantería para inventario organizado',
+'Receiving dock for freight containers (you\'ll be importing full containers from China)':'Muelle de recepción para contenedores de carga (importarás contenedores completos de China)',
+'Shipping station with scale, label printer, packing supplies':'Estación de envío con báscula, impresora de etiquetas, suministros de empaque',
+'Full container imports = dramatically lower per-unit cost (40ft container fits 80-120 inflatables)':'Importaciones de contenedor completo = costo por unidad dramáticamente menor (contenedor de 40ft cabe 80-120 inflables)',
+
+'Warehouse manager':'Gerente de almacén',
+'inventory, receiving, shipping':'inventario, recepción, envíos',
+'Customer service rep':'Representante de servicio al cliente',
+'phone, email, live chat (bilingual EN/ES is a MASSIVE advantage)':'teléfono, email, chat en vivo (bilingüe EN/ES es una ventaja ENORME)',
+'Part-time pickers/packers':'Empacadores/recolectores de medio tiempo',
+'fulfill orders':'cumplir pedidos',
+'B2C rental team':'Equipo de renta B2C',
+'dedicated crew keeps the rental side running full-time. This is NOT a side project — it\'s revenue engine #1 and your product testing lab':'equipo dedicado mantiene el lado de rentas funcionando tiempo completo. Esto NO es un proyecto secundario — es el motor de ingresos #1 y tu laboratorio de prueba de productos',
+
+'Google Shopping Ads':'Google Shopping Ads',
+'show up when people search "bounce house for sale" (Tent and Table spends heavily here — the URL you sent had Google Ads tracking params)':'aparece cuando la gente busca "brincolín en venta" (Tent and Table gasta mucho aquí — el URL que enviaste tenía parámetros de tracking de Google Ads)',
+'Google Search Ads':'Google Search Ads',
+'target "commercial inflatable for sale", "wholesale party tent", "buy bounce house"':'apuntar a "inflable comercial en venta", "carpa de fiesta mayorista", "comprar brincolín"',
+'Facebook Ads':'Facebook Ads',
+'target people interested in "event planning business", "party rental business", "bounce house rental"':'apuntar a personas interesadas en "negocio de planificación de eventos", "negocio de renta de fiestas", "renta de brincolines"',
+'Start budget:':'Presupuesto inicial:',
+'$2K-5K/month → scale with ROAS':'$2K-5K/mes → escalar con ROAS',
+
+'This is where B2B wholesale deals happen. The rental industry meets in person.':'Aquí es donde ocurren los acuerdos mayoristas B2B. La industria de renta se reúne en persona.',
+'ARA Show':'ARA Show',
+'(American Rental Association) — THE industry event':'(American Rental Association) — EL evento de la industria',
+'The Special Event':'The Special Event',
+'event professionals':'profesionales de eventos',
+'Regional wedding/event expos':'Expos regionales de bodas/eventos',
+'Bring samples, pricing sheets, business cards, branded swag':'Llevar muestras, hojas de precios, tarjetas de presentación, artículos promocionales de la marca',
+'One trade show can net 20-50 wholesale accounts':'Una feria comercial puede conseguir 20-50 cuentas mayoristas',
+
+'ASTM compliance documentation for all inflatables':'Documentación de cumplimiento ASTM para todos los inflables',
+'NJ and PA state certifications (if selling to those markets — they require it)':'Certificaciones estatales de NJ y PA (si vendes en esos mercados — lo requieren)',
+'CE, RoHS certificates from manufacturers (request with every order)':'Certificados CE, RoHS de los fabricantes (solicitar con cada pedido)',
+'Product liability insurance ($1M+) as a distributor':'Seguro de responsabilidad de producto ($1M+) como distribuidor',
+
+'Full inflatable line: bounce houses, water slides, obstacle courses, interactive games, combos':'Línea completa de inflables: brincolines, toboganes de agua, cursos de obstáculos, juegos interactivos, combos',
+'Full tent line: pole tents, frame tents, pop-ups, high peaks, sidewalls, flooring':'Línea completa de carpas: carpas de poste, de marco, pop-ups, picos altos, paredes laterales, pisos',
+'Full furniture line: folding tables, folding chairs, cocktail tables, risers, staging':'Línea completa de mobiliario: mesas plegables, sillas plegables, mesas cocktail, tarimas, escenarios',
+'Full accessories: repair kits, cleaning supplies, anchoring, lighting, blowers':'Accesorios completos: kits de reparación, suministros de limpieza, anclaje, iluminación, sopladores',
+'Tarps and covers (11+ types like Tent and Table)':'Lonas y cubiertas (11+ tipos como Tent and Table)',
+'Concession equipment':'Equipo de concesión',
+'Dance floors, heating, carnival games':'Pistas de baile, calefacción, juegos de carnaval',
+
+'B2C Local Rentals (Engine #1)':'Rentas Locales B2C (Motor #1)',
+'the original business, now with premium pricing, corporate contracts, and a dedicated team running it. Never stops. Generates cash, content, and credibility':'el negocio original, ahora con precios premium, contratos corporativos, y un equipo dedicado manejándolo. Nunca para. Genera efectivo, contenido y credibilidad',
+'B2B Direct ecommerce sales (Engine #2)':'Ventas B2B directas ecommerce (Motor #2)',
+'your Shopify/BigCommerce store selling to other rental companies, schools, churches, municipalities':'tu tienda Shopify/BigCommerce vendiendo a otras empresas de renta, escuelas, iglesias, municipios',
+'B2B Amazon/eBay storefronts':'Tiendas B2B en Amazon/eBay',
+'additional marketplace channels for equipment sales':'canales adicionales de marketplace para venta de equipos',
+'B2B Wholesale dealer program':'Programa de distribuidores mayoristas B2B',
+'other distributors buy from you at deeper discount, high volume':'otros distribuidores te compran con descuento mayor, alto volumen',
+'Financing revenue':'Ingresos por financiamiento',
+'partner with Affirm/Klarna, earn referral fees on B2B purchases':'asociarse con Affirm/Klarna, ganar comisiones por referidos en compras B2B',
+'Consulting/education':'Consultoría/educación',
+'"Start Your Rental Business" course ($297-997) — you have the credibility because YOU still run one':'"Inicia Tu Negocio de Renta" curso ($297-997) — tienes la credibilidad porque TÚ aún manejas uno',
+'Replacement parts &amp; accessories':'Repuestos y accesorios',
+'recurring revenue from existing B2B customers (blowers, repair kits, anchoring)':'ingresos recurrentes de clientes B2B existentes (sopladores, kits de reparación, anclaje)',
+'Event consulting &amp; setup services':'Consultoría de eventos y servicios de montaje',
+'B2C premium tier: full event design, delivery, setup for high-end clients':'Nivel premium B2C: diseño completo de eventos, entrega, montaje para clientes de alta gama',
+
+'This is Pepe\'s UNFAIR advantage that Tent and Table can\'t easily replicate:':'Esta es la ventaja INJUSTA de Pepe\'s que Tent and Table no puede replicar fácilmente:',
+'Tent and Table has a Spanish phone line (716-200-1920) — they KNOW the market exists':'Tent and Table tiene una línea telefónica en español (716-200-1920) — SABEN que el mercado existe',
+'Build a fully bilingual website':'Construir un sitio web completamente bilingüe',
+'EN/ES toggle':'Botón EN/ES',
+'Spanish content marketing':'Marketing de contenido en español',
+'YouTube, blog, social media in Spanish':'YouTube, blog, redes sociales en español',
+'Target the Latino entrepreneur market':'Apuntar al mercado de emprendedores latinos',
+'massive underserved segment of rental business owners':'segmento masivo desatendido de dueños de negocios de renta',
+'Latin America distribution':'Distribución en Latinoamérica',
+'eventually ship to Mexico, Central America, Caribbean':'eventualmente enviar a México, Centroamérica, el Caribe',
+'This one advantage alone could capture 20-30% of the market that Tent and Table struggles to serve':'Solo esta ventaja podría capturar el 20-30% del mercado que Tent and Table lucha por atender',
+
+'Get a resale certificate / seller\'s permit':'Obtener un certificado de reventa / permiso de vendedor',
+'Virginia Department of Taxation. This lets you buy inventory without paying sales tax. Cost: free.':'Departamento de Impuestos de Virginia. Esto te permite comprar inventario sin pagar impuesto sobre ventas. Costo: gratis.',
+'Set up QuickBooks':'Configurar QuickBooks',
+'track every dollar in and out. You need clean books for wholesale purchasing and future loans.':'rastrear cada dólar que entra y sale. Necesitas libros limpios para compras mayoristas y préstamos futuros.',
+'Create an Alibaba account':'Crear una cuenta en Alibaba',
+'search "commercial bounce house manufacturer" and "PVC party tent factory". Message 5-10 Gold Suppliers, request catalogs and pricing.':'buscar "fabricante de brincolines comerciales" y "fábrica de carpas PVC para fiestas". Enviar mensaje a 5-10 Proveedores Gold, solicitar catálogos y precios.',
+'Order 1 sample unit':'Ordenar 1 unidad de muestra',
+'buy a single commercial bounce house from a Chinese factory ($400-800). Test quality, measure shipping time, document everything. This is your proof of concept.':'comprar un solo brincolín comercial de una fábrica china ($400-800). Probar calidad, medir tiempo de envío, documentar todo. Esta es tu prueba de concepto.',
+'List it for sale':'Ponerlo a la venta',
+'put it on Facebook Marketplace, Craigslist, and a basic Shopify store. Price it at $1,800-2,200. See if it sells.':'publicarlo en Facebook Marketplace, Craigslist, y una tienda básica de Shopify. Ponerle precio de $1,800-2,200. Ver si se vende.',
+'Start filming content':'Empezar a filmar contenido',
+'every rental setup, every maintenance routine, every happy customer. This content feeds the blog and YouTube later.':'cada montaje de renta, cada rutina de mantenimiento, cada cliente feliz. Este contenido alimenta el blog y YouTube después.',
+'Track your rental ROI data':'Rastrear tus datos de ROI de renta',
+'for every item you own: cost, rental price, total rentals, total revenue. This becomes your #1 sales tool when marketing to other rental companies.':'para cada artículo que posees: costo, precio de renta, total de rentas, ingreso total. Esto se convierte en tu herramienta #1 de ventas cuando vendes a otras empresas de renta.',
+
+'Pepe\'s USES the equipment. Most distributors have never set up a bounce house in their life. You know which brands tear, which materials last, what customers actually need. This knowledge is your marketing superpower — "built by a rental company, for rental companies."':'Pepe\'s USA los equipos. La mayoría de los distribuidores nunca han armado un brincolín en su vida. Tú sabes qué marcas se rompen, qué materiales duran, qué necesitan realmente los clientes. Este conocimiento es tu superpoder de marketing — "construido por una empresa de renta, para empresas de renta."',
+'Tent and Table has ONE Spanish phone number. You can build an entire bilingual brand — website, content, support, marketing. The Latino party rental market is massive and underserved. This alone could be a $1M/year niche.':'Tent and Table tiene UN solo número de teléfono en español. Tú puedes construir una marca completamente bilingüe — sitio web, contenido, soporte, marketing. El mercado latino de renta de fiestas es masivo y desatendido. Esto solo podría ser un nicho de $1M/año.',
+'Every weekend you rent, you collect data. "This $1,800 bounce house made us $14,000 in one season." No distributor who just resells can make that claim. Your rental business IS your marketing department.':'Cada fin de semana que rentas, recopilas datos. "Este brincolín de $1,800 nos generó $14,000 en una temporada." Ningún distribuidor que solo revende puede hacer esa afirmación. Tu negocio de renta ES tu departamento de marketing.',
+'Chinese factories have MOQs as low as 1 unit. Shopify costs $39/month. You don\'t need $500K to start — you can test with $5K-10K and scale from revenue. Tent and Table started in 1984 when this was much harder. The internet made this achievable for anyone willing to work.':'Las fábricas chinas tienen MOQs tan bajos como 1 unidad. Shopify cuesta $39/mes. No necesitas $500K para empezar — puedes probar con $5K-10K y escalar con los ingresos. Tent and Table empezó en 1984 cuando esto era mucho más difícil. El internet hizo esto alcanzable para cualquiera dispuesto a trabajar.',
+
+'The hybrid advantage:':'La ventaja híbrida:',
+'Tent and Table ONLY sells — they don\'t rent. Pepe\'s does BOTH. Keep the B2C rental side running (it\'s profitable + proves your products work) while adding B2B wholesale sales on top. Your rental operation becomes your R&amp;D lab, your proof of concept, AND your marketing content. Every rental weekend generates data, photos, and testimonials that sell equipment to other companies. Two revenue streams, one inventory.':'Tent and Table SOLO vende — no rentan. Pepe\'s hace AMBAS COSAS. Mantén el lado de rentas B2C funcionando (es rentable + prueba que tus productos funcionan) mientras agregas ventas mayoristas B2B encima. Tu operación de renta se convierte en tu laboratorio de I+D, tu prueba de concepto, Y tu contenido de marketing. Cada fin de semana de renta genera datos, fotos y testimonios que venden equipos a otras empresas. Dos fuentes de ingresos, un inventario.',
+
+'Example — 1 Combo Bounce House:':'Ejemplo — 1 Combo Brincolín:',
+'Factory cost:':'Costo de fábrica:',
+'Path A (B2C Rent):':'Ruta A (Renta B2C):',
+'Rent at $400/weekend × 30 weekends/year =':'Rentar a $400/fin de semana × 30 fines de semana/año =',
+'$12,000/year revenue':'$12,000/año de ingresos',
+'from one $800 unit. That\'s 15x ROI.':'de una unidad de $800. Eso es 15x ROI.',
+'Path B (B2B Sell):':'Ruta B (Venta B2B):',
+'Sell at $2,800 =':'Vender a $2,800 =',
+'$2,000 profit':'$2,000 de ganancia',
+'instantly. No storage, no maintenance, no labor.':'instantáneamente. Sin almacenamiento, sin mantenimiento, sin mano de obra.',
+'Path C (Hybrid — Pepe\'s model):':'Ruta C (Híbrido — modelo de Pepe\'s):',
+'Buy 5 units ($4,000). Keep 2 for rental fleet ($24,000/year revenue). Sell 3 wholesale ($6,000 instant profit).':'Comprar 5 unidades ($4,000). Mantener 2 para flota de renta ($24,000/año en ingresos). Vender 3 al mayoreo ($6,000 ganancia instantánea).',
+'Total Year 1: $30,000 from a $4,000 investment.':'Total Año 1: $30,000 de una inversión de $4,000.',
+
+'$250 base + $75 delivery':'$250 base + $75 entrega',
+'Costs: $140/event (labor, fuel, cleaning)':'Costos: $140/evento (mano de obra, combustible, limpieza)',
+'Net profit: $185 (57% margin)':'Ganancia neta: $185 (57% margen)',
+'420 bookings/year = $77,700 net':'420 reservaciones/año = $77,700 neto',
+'$800 base + $100 delivery + $50 setup':'$800 base + $100 entrega + $50 montaje',
+'Costs: $218/event (labor, fuel, cleaning)':'Costos: $218/evento (mano de obra, combustible, limpieza)',
+'Net profit: $732 (77% margin)':'Ganancia neta: $732 (77% margen)',
+'420 bookings/year = $307,440 net':'420 reservaciones/año = $307,440 neto',
+
+'Premium units (combos, water slides, themed inflatables) command 3-4x higher rates. The path to premium:':'Las unidades premium (combos, toboganes, inflables temáticos) cobran tarifas 3-4x más altas. El camino a premium:',
+'Combos over basic bounce houses':'Combos sobre brincolines básicos',
+'a slide + bounce combo rents for $400-600 vs $200 for basic':'un combo tobogán + brincolín se renta por $400-600 vs $200 por básico',
+'Water slides in summer':'Toboganes de agua en verano',
+'65% of peak demand, $600+ per booking':'65% de la demanda pico, $600+ por reservación',
+'Corporate/school events':'Eventos corporativos/escolares',
+'$800-$2,500 per event, they don\'t price-shop like families':'$800-$2,500 por evento, no comparan precios como las familias',
+'Full-service packages':'Paquetes de servicio completo',
+'bounce house + tent + tables + chairs + concessions = $1,500-3,000 package':'brincolín + carpa + mesas + sillas + concesiones = paquete de $1,500-3,000',
+'Delivery + setup included':'Entrega + montaje incluido',
+'charge $100-200 for this, it\'s pure profit':'cobrar $100-200 por esto, es ganancia pura',
+'Themed add-ons':'Complementos temáticos',
+'custom panels ($25-50 each), balloon arches, photo backdrops':'paneles personalizados ($25-50 cada uno), arcos de globos, fondos para fotos',
+
+'PEAK B2B':'PICO B2B',
+'rental companies buy equipment before their busy season. Heavy marketing, trade shows (ARA Show), bulk orders':'empresas de renta compran equipo antes de su temporada alta. Marketing intenso, ferias comerciales (ARA Show), pedidos en volumen',
+'PEAK B2C':'PICO B2C',
+'60% of annual rental revenue. 3-4 events per unit per weekend. Water slides dominate':'60% de los ingresos anuales de renta. 3-4 eventos por unidad por fin de semana. Toboganes dominan',
+'B2B ramp up':'Aumento B2B',
+'holiday sales, Black Friday equipment deals, "New Year New Business" marketing to aspiring rental entrepreneurs':'ventas navideñas, ofertas de equipos Black Friday, marketing "Año Nuevo Negocio Nuevo" para aspirantes a empresarios de renta',
+
+'Tent and Table (pure B2B) has':'Tent and Table (B2B puro) tiene',
+'dead months':'meses muertos',
+'in summer when rental companies are busy using equipment, not buying it. Pepe\'s hybrid model fills every gap: when B2C is hot (summer), B2B slows. When B2C is slow (winter), B2B peaks.':'en verano cuando las empresas de renta están ocupadas usando equipo, no comprándolo. El modelo híbrido de Pepe\'s llena cada vacío: cuando B2C está caliente (verano), B2B baja. Cuando B2C está lento (invierno), B2B sube.',
+'12 months of revenue, zero dead seasons.':'12 meses de ingresos, cero temporadas muertas.',
+
+'Q1 (Jan-Mar)':'T1 (Ene-Mar)',
+'Q2 (Apr-Jun)':'T2 (Abr-Jun)',
+'Q3 (Jul-Sep)':'T3 (Jul-Sep)',
+'Q4 (Oct-Dec)':'T4 (Oct-Dic)',
+
+'The step-by-step roadmap for Pepe\'s Party Rental to keep providing event services (B2C) while building a wholesale equipment sales division (B2B) — two revenue engines feeding each other.':'La hoja de ruta paso a paso para que Pepe\'s Party Rental siga ofreciendo servicios de eventos (B2C) mientras construye una división de venta mayorista de equipos (B2B) — dos motores de ingresos alimentándose mutuamente.',
+
+'Hybrid B2C + B2B':'Híbrido B2C + B2B',
+'rents locally AND sells equipment nationally to rental companies, schools, churches':'renta localmente Y vende equipos a nivel nacional a empresas de renta, escuelas, iglesias',
+'B2C rentals + B2B wholesale sales':'Rentas B2C + ventas mayoristas B2B',
+'two revenue engines ($4-11M+ combined)':'dos motores de ingresos ($4-11M+ combinados)',
+'4–6 weekends':'4–6 fines de semana',
+'3–5 weekends':'3–5 fines de semana',
+'4–8 events':'4–8 eventos',
+'3–6 events':'3–6 eventos',
+'2–4 events':'2–4 eventos',
+'10,000+ sq ft':'10,000+ pies²',
+'15–30 people':'15–30 personas'
+};
+
+let wO,wS;
+function bS(h){
+const e=Object.entries(T);
+e.sort((a,b)=>b[0].length-a[0].length);
+let r=h;
+for(const[en,es] of e){if(r.includes(en))r=r.split(en).join(es)}
+return r;
+}
+function setLang(l){
+document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));
+document.documentElement.lang=l;
+document.querySelector('.wrap').innerHTML=l==='es'?wS:wO;
+document.querySelectorAll('.phase-head').forEach(h=>{h.onclick=()=>h.parentElement.classList.toggle('open')});
+}
+wO=document.querySelector('.wrap').innerHTML;
+wS=bS(wO);
 </script>
 </body>
 </html>
